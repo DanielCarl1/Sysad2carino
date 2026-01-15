@@ -1,0 +1,14 @@
+---
+- name: Install Git on Ubuntu
+  hosts: all
+  become: true
+
+  tasks:
+    - name: Update apt cache
+      apt:
+        update_cache: yes
+
+    - name: Install Git package
+      apt:
+        name: git
+        state: present

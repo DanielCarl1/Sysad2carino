@@ -1,0 +1,27 @@
+---
+- name: Install MariaDB on Linux
+  hosts: all
+  become: yes
+  tasks:
+
+ 
+    - name: Install MariaDB server
+      package:
+        name: mariadb-server
+        state: present
+
+  
+    - name: Ensure MariaDB service is running
+      service:
+        name: mariadb
+        state: started
+        enabled: yes
+
+
+    - name: Set the MariaDB root password
+      mysql_user:
+        name: root
+        password: 'your-secure-password'
+        host: 'localhost'
+        login_unix_socket: /var/lib/mysql/mysql.sock
+        state: present
